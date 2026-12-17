@@ -1,62 +1,40 @@
 #{extends 'main.html' /}
-#{set title:'Listagem de Alunos - Sistema Escolar' /}
+#{set title:'Alunos' /}
 
 <section class="card">
     <div class="list-header">
-        <h2>Alunos Cadastrados</h2>
-        <a href="@{Pessoas.form()}" class="btn btn-primary">+ Novo Aluno</a>
+        <h2>Alunos cadastrados</h2>
+        <a href="@{Pessoas.form()}" class="btn btn-primary">+ Novo aluno</a>
     </div>
 
-    <!-- Formulário de Filtragem / Busca por Nome -->
-    <form action="@{Pessoas.listar()}" method="GET" class="filter-form">
+    <!-- Busca e filtro -->
+    <form id="filtro-form" action="@{Pessoas.listar()}" method="GET" class="filter-form">
         <div class="filter-group">
-            <input type="text" name="termo" value="${termo}" placeholder="Buscar aluno pelo nome..." />
+            <div class="search-field">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M21 21l-4.3-4.3"></path>
+                </svg>
+                <input type="text" id="busca" name="termo" value="${termo}"
+                       placeholder="Buscar aluno pelo nome..." autocomplete="off" />
+            </div>
+
+            <select name="turmaId" id="filtro-turma" class="filter-select">
+                <option value="">Todas as turmas</option>
+                #{list items:turmas, as:'t'}
+                <option value="${t.id}" ${turmaId == t.id ? 'selected' : ''}>${t.nome}</option>
+                #{/list}
+            </select>
+
             <button type="submit" class="btn btn-primary">Buscar</button>
-            #{if nome}
-            <a href="@{Pessoas.listar()}" class="btn btn-secondary">Limpar</a>
-            #{/if}
+            <a href="@{Pessoas.listar()}" id="btn-limpar" class="btn btn-secondary">Limpar</a>
         </div>
     </form>
 
-    <!-- Tabela de Listagem -->
-    #{if alunos && !alunos.isEmpty()}
-    <div class="table-responsive">
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th style="width: 70px;">ID</th>
-                    <th>Nome</th>
-                    <th>Matrícula</th>
-                    <th>E-mail</th>
-                    <th>Turma</th>
-                    <th style="width: 160px; text-align: center;">Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                #{list items:alunos, as:'aluno'}
-                <tr>
-                    <td>${aluno.id}</td>
-                    <td><strong>${aluno.nome}</strong></td>
-                    <td>${aluno.matricula}</td>
-                    <td>${aluno.email}</td>
-                    <td>
-                        <span class="badge-turma">
-                            <a href="@{Turmas.detalhar(aluno?.turma?.id)}">${aluno.turma?.nome}</a>
-                        </span>
-                    </td>
-                    <td class="actions-cell">
-                        <a href="@{Pessoas.editar(aluno.id)}" class="btn-action btn-edit">Editar</a>
-                        <a href="@{Pessoas.remover(aluno.id)}" class="btn-action btn-delete">Excluir</a>
-                    </td>
-                </tr>
-                #{/list}
-            </tbody>
-        </table>
+    <!-- Esta área é trocada pelo AJAX -->
+    <div id="resultado">
+        #{include 'Pessoas/tabela.html' /}
     </div>
-    #{/if}
-    #{else}
-    <div class="empty-state">
-        <p>Nenhum aluno encontrado${nome ? ' para o termo "' + nome + '"' : ''}.</p>
-    </div>
-    #{/else}
 </section>

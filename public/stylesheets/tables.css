@@ -1,0 +1,134 @@
+/* Tabelas de dados */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.data-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.badge-turma {
+    display: inline-block;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    padding: 0.2rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+a.badge-turma:hover {
+    background-color: #dbeafe;
+}
+
+/* Ações na tabela */
+.actions-cell {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-action {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-edit,
+.btn-view {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.btn-edit:hover,
+.btn-view:hover {
+    background-color: #dbeafe;
+}
+
+.btn-delete {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.btn-delete:hover {
+    background-color: #fee2e2;
+}
+
+/* Estado vazio */
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #6b7280;
+    background-color: #f9fafb;
+    border-radius: 6px;
+    border: 1px dashed #d1d5db;
+}
+
+/* Colunas e células auxiliares */
+.table-responsive .data-table {
+    min-width: 720px;
+    /* no celular, rola na horizontal em vez de espremer */
+}
+
+.col-id {
+    width: 70px;
+}
+
+.col-actions {
+    width: 160px;
+    text-align: center;
+}
+
+.text-muted {
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+/* Nome com avatar de inicial */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    background-color: #dbeafe;
+    border-radius: 50%;
+}

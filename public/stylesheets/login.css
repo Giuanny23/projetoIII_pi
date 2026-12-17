@@ -1,0 +1,52 @@
+/* Página de login */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 25px rgba(29, 78, 216, 0.08);
+}
+
+.login-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 1.25rem;
+    color: #1d4ed8;
+    background-color: #eff6ff;
+    border-radius: 50%;
+}
+
+.login-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+/* Cabeçalho centralizado e sem linha, só no login */
+.login-card .card-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.form-actions-stacked {
+    flex-direction: column;
+}
+
+@media (max-width: 640px) {
+    .login-card {
+        padding: 2rem 1.25rem;
+    }
+}

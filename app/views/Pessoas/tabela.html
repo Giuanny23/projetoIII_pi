@@ -1,0 +1,60 @@
+<p class="result-count">
+    ${alunos.size()} ${alunos.size() == 1 ? 'aluno encontrado' : 'alunos encontrados'}
+</p>
+
+#{if alunos}
+<div class="table-responsive">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th class="col-id">ID</th>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>E-mail</th>
+                <th>Turma</th>
+                <th class="col-actions">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            #{list items:alunos, as:'aluno'}
+            <tr>
+                <td class="text-muted">${aluno.id}</td>
+                <td>
+                    <div class="user-cell">
+                        <span class="avatar">${aluno.nome.substring(0, 1).toUpperCase()}</span>
+                        <strong>${aluno.nome}</strong>
+                    </div>
+                </td>
+                <td>${aluno.matricula}</td>
+                <td>${aluno.email}</td>
+                <td>
+                    #{if aluno.turma}
+                    <a href="@{Turmas.detalhar(aluno.turma.id)}" class="badge-turma">${aluno.turma.nome}</a>
+                    #{/if}
+                    #{else}
+                    <span class="text-muted">Sem turma</span>
+                    #{/else}
+                </td>
+                <td>
+                    <div class="actions-cell">
+                        <a href="@{Pessoas.editar(aluno.id)}" class="btn-action btn-edit">Editar</a>
+                        <a href="@{Pessoas.remover(aluno.id)}" class="btn-action btn-delete"
+                           onclick="return confirm('Tem certeza que deseja remover este aluno?')">Excluir</a>
+                    </div>
+                </td>
+            </tr>
+            #{/list}
+        </tbody>
+    </table>
+</div>
+#{/if}
+#{else}
+<div class="empty-state">
+    #{if termo || turmaId}
+    <p>Nenhum aluno encontrado com os filtros aplicados.</p>
+    #{/if}
+    #{else}
+    <p>Nenhum aluno cadastrado ainda.</p>
+    #{/else}
+</div>
+#{/else}

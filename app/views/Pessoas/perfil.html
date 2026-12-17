@@ -1,0 +1,63 @@
+#{extends 'main.html' /}
+#{set title:'Meu Perfil' /}
+
+<section class="card profile-card">
+
+    <!-- Cabeçalho do perfil -->
+    <div class="profile-header">
+        <span class="profile-avatar">${pessoa.nome.substring(0, 1).toUpperCase()}</span>
+        <div class="profile-identity">
+            <h2>${pessoa.nome}</h2>
+            <div class="profile-badges">
+                <span class="badge-papel ${pessoa.papel.name() == 'ADMINISTRADOR' ? 'badge-papel-adm' : ''}">
+                    ${pessoa.papel.name().toLowerCase().capitalizeWords()}
+                </span>
+                <span
+                    class="badge-status ${pessoa.status.name() == 'ATIVO' ? 'badge-status-ativo' : 'badge-status-inativo'}">
+                    ${pessoa.status.name().toLowerCase().capitalizeWords()}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dados -->
+    <dl class="info-grid">
+        <div class="info-item">
+            <dt>E-mail</dt>
+            <dd>${pessoa.email}</dd>
+        </div>
+
+        <div class="info-item">
+            <dt>Matrícula</dt>
+            <dd>${pessoa.matricula}</dd>
+        </div>
+
+        #{if pessoa.papel.name() == 'ALUNO'}
+        <div class="info-item info-item-wide">
+            <dt>Turma</dt>
+            <dd>
+                #{if pessoa.turma}
+                <span class="badge-turma">${pessoa.turma.nome}</span>
+                <a href="@{Turmas.detalhar(pessoa.turma.id)}" class="inline-link">Ver colegas de turma</a>
+                #{/if}
+                #{else}
+                <span class="text-muted">Sem turma</span>
+                #{/else}
+            </dd>
+        </div>
+        #{/if}
+    </dl>
+
+    <div class="form-actions">
+        <a href="@{Pessoas.editar(pessoa.id)}" class="btn btn-primary">Editar dados</a>
+        <a href="@{Login.logout()}" class="btn btn-secondary">Sair da conta</a>
+    </div>
+
+    #{if pessoa.papel.name() == 'ALUNO'}
+    <div class="danger-zone">
+        <p>Não precisa mais do acesso? Você pode remover sua conta.</p>
+        <a href="@{Pessoas.remover(pessoa.id)}" class="btn btn-danger"
+            onclick="return confirm('Remover sua conta? Você perderá o acesso ao sistema.')">Remover conta</a>
+    </div>
+    #{/if}
+</section>

@@ -33,6 +33,4 @@ public class Inicializador extends Job {
             adm.save();
         }
     }
-
-
 }

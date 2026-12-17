@@ -1,60 +1,106 @@
 #{extends 'main.html' /}
-#{set title: 'Cadastrar Aluno'/}
+#{set title: 'Cadastro' /}
 
-<section class="card" style="box-shadow: 0 0 5px black;">
+<section class="card form-card">
     <div class="card-header">
-        <h2>Novo Aluno</h2>
+        #{if p?.id}
+        <h2>Editar dados</h2>
+        <p class="card-subtitle">Atualize suas informações. Deixe a senha em branco para mantê-la.</p>
+        #{/if}
+        #{elseif session.contains('adm')}
+        <h2>Novo aluno</h2>
+        <p class="card-subtitle">Cadastre um aluno no sistema.</p>
+        #{/elseif}
+        #{else}
+        <h2>Criar conta</h2>
+        <p class="card-subtitle">Preencha seus dados para acessar o sistema como aluno.</p>
+        #{/else}
     </div>
 
     <form action="@{Pessoas.salvar()}" method="POST" class="form-grid">
-        <!-- Campo Oculto para ID (Edição) -->
-        <input type="hidden" name="p.id" value="${p?.id}" />
+        #{if p?.id}
+        <input type="hidden" name="id" value="${p.id}" />
+        #{/if}
 
-        <!-- Nome do Aluno -->
-        <div class="form-group">
-            <label for="nome">Nome Completo</label>
-            <input type="text" id="nome" name="p.nome" value="${p?.nome}" placeholder="Ex: João Silva" required />
-        </div>
-
-        <!-- Matrícula -->
-        <div class="form-group">
-            <label for="matricula">Matrícula</label>
-            <input type="text" id="matricula" name="p.matricula" value="${p?.matricula}" placeholder="Ex: 20261001"
-                required />
+        <!-- Nome -->
+        <div class="form-group #{ifError 'p.nome'}has-error#{/ifError}">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="p.nome" value="${p?.nome}"
+                   placeholder="Ex: João Silva" autocomplete="off" />
+            #{ifError 'p.nome'}<span class="field-error">#{error 'p.nome' /}</span>#{/ifError}
         </div>
 
         <!-- E-mail -->
-        <div class="form-group">
+        <div class="form-group #{ifError 'p.email'}has-error#{/ifError}">
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="p.email" value="${p?.email}" placeholder="exemplo@email.com"
-                required />
+            <input type="text" id="email" name="p.email" value="${p?.email}"
+                   placeholder="exemplo@email.com" autocomplete="off" />
+            #{ifError 'p.email'}<span class="field-error">#{error 'p.email' /}</span>#{/ifError}
         </div>
 
-        <!-- E-mail -->
-        <div class="form-group">
-            <label for="email">Senha</label>
-            <input type="password" id="senha" name="p.senha" value="${p?.senha}" required />
+        <!-- Matrícula + Turma -->
+        <div class="form-row">
+            <div class="form-group #{ifError 'p.matricula'}has-error#{/ifError}">
+                <label for="matricula">Matrícula</label>
+                #{if !p?.id || session.contains('adm')}
+                <input type="text" id="matricula" name="p.matricula" value="${p?.matricula}"
+                       placeholder="Ex: 20261001" />
+                #{ifError 'p.matricula'}<span class="field-error">#{error 'p.matricula' /}</span>#{/ifError}
+                #{/if}
+                #{else}
+                <input type="text" id="matricula" value="${p?.matricula}" disabled />
+                #{/else}
+            </div>
+
+            #{if p?.papel?.name() != 'ADMINISTRADOR'}
+            <div class="form-group #{ifError 'p.turma'}has-error#{/ifError}">
+                <label for="turma">Turma</label>
+                #{if !p?.id || session.contains('adm')}
+                <select name="p.turma.id" id="turma">
+                    <option value="">Selecione uma turma</option>
+                    #{list items: lista, as:'t'}
+                    <option value="${t.id}" ${p?.turma?.id == t.id ? 'selected' : ''}>${t.nome}</option>
+                    #{/list}
+                </select>
+                #{ifError 'p.turma'}<span class="field-error">#{error 'p.turma' /}</span>#{/ifError}
+                #{/if}
+                #{else}
+                <select id="turma" disabled>
+                    <option>${p?.turma?.nome}</option>
+                </select>
+                #{/else}
+            </div>
+            #{/if}
         </div>
 
-        <!-- Select da Turma (Relacionamento ManyToOne) -->
-        <div class="form-group">
-            <label for="turma">Turma</label>
-            <select name="p.turma.id" id="turma" required>
-                <option value="">-- Selecione uma turma --</option>
-
-                <!-- Laço Groovy do Play Framework -->
-                #{list items: lista, as:'t'}
-                <option value="${t.id}" ${p?.t?.id==t.id ? 'selected' : '' }>
-                    ${t.nome}
-                </option>
-                #{/list}
-            </select>
+        <!-- Senha -->
+        <div class="form-group #{ifError 'p.senha'}has-error#{/ifError}">
+            <label for="senha">${p?.id ? 'Nova senha (opcional)' : 'Senha'}</label>
+            <input type="password" id="senha" name="p.senha"
+                   placeholder="${p?.id ? 'Deixe em branco para manter' : 'Crie uma senha'}"
+                   autocomplete="new-password" />
+            #{ifError 'p.senha'}<span class="field-error">#{error 'p.senha' /}</span>#{/ifError}
+            <span class="form-hint">Mínimo de 6 caracteres.</span>
         </div>
 
-        <!-- Ações do Formulário -->
+        <!-- Ações -->
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Salvar Aluno</button>
+            <button type="submit" class="btn btn-primary btn-grow">${p?.id ? 'Salvar alterações' : 'Criar conta'}</button>
+            #{if session.contains('adm')}
             <a href="@{Pessoas.listar()}" class="btn btn-secondary">Cancelar</a>
+            #{/if}
+            #{elseif p?.id}
+            <a href="@{Pessoas.perfil()}" class="btn btn-secondary">Cancelar</a>
+            #{/elseif}
+            #{else}
+            <a href="@{Application.index()}" class="btn btn-secondary">Cancelar</a>
+            #{/else}
         </div>
     </form>
+
+    #{if !session.contains('usuarioLogado')}
+    <p class="form-footer">
+        Já tem uma conta? <a href="@{Login.form()}">Entrar</a>
+    </p>
+    #{/if}
 </section>

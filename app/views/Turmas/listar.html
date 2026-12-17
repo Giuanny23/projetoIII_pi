@@ -1,41 +1,71 @@
 #{extends 'main.html' /}
-#{set title:'Listagem de Turmas - Sistema Escolar' /}
+#{set title:'Turmas' /}
 
 <section class="card">
     <div class="list-header">
-        <h2>Turmas Cadastradas</h2>
-        <a href="@{Turmas.form()}" class="btn btn-primary">+ Nova Turma</a>
+        <div>
+            <h2>Turmas</h2>
+            #{if turmas}
+            <p class="card-subtitle">
+                ${turmas.size()} ${turmas.size() == 1 ? 'turma encontrada' : 'turmas encontradas'}
+            </p>
+            #{/if}
+        </div>
+
+        #{if session.contains('adm')}
+        <a href="@{Turmas.form()}" class="btn btn-primary">+ Nova turma</a>
+        #{/if}
     </div>
 
-    <!-- Formulário de Filtragem / Busca por Nome -->
+    <!-- Busca por nome -->
+    #{if session.contains('adm')}
     <form action="@{Turmas.listar()}" method="GET" class="filter-form">
         <div class="filter-group">
-            <input type="text" name="nome" value="${nome}" placeholder="Buscar turma pelo nome..." />
+            <div class="search-field">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M21 21l-4.3-4.3"></path>
+                </svg>
+                <input type="text" name="nome" value="${nome}" placeholder="Buscar turma pelo nome..." />
+            </div>
             <button type="submit" class="btn btn-primary">Buscar</button>
             #{if nome}
             <a href="@{Turmas.listar()}" class="btn btn-secondary">Limpar</a>
             #{/if}
         </div>
     </form>
+    #{/if}
 
-    <!-- Tabela de Listagem -->
-    #{if turmas && !turmas.isEmpty()}
+    <!-- Tabela -->
+    #{if turmas}
     <div class="table-responsive">
         <table class="data-table">
             <thead>
                 <tr>
-                    <th style="width: 80px;">ID</th>
-                    <th>Nome da Turma</th>
-                    <th style="width: 160px; text-align: center;">Ações</th>
+                    <th class="col-id">ID</th>
+                    <th>Nome da turma</th>
+                    <th class="col-actions">Ações</th>
                 </tr>
             </thead>
             <tbody>
                 #{list items:turmas, as:'turma'}
                 <tr>
-                    <td>${turma.id}</td>
-                    <td><strong><a href="@{Turmas.detalhar(turma.id)}">${turma.nome}</a></strong></td>
-                    <td class="actions-cell">
-                        <a href="@{Turmas.remover(turma.id)}" class="btn-action btn-delete">Excluir</a>
+                    <td class="text-muted">${turma.id}</td>
+                    <td>
+                        <a href="@{Turmas.detalhar(turma.id)}" class="table-link">
+                            <strong>${turma.nome}</strong>
+                        </a>
+                    </td>
+                    <td>
+                        <div class="actions-cell">
+                            <a href="@{Turmas.detalhar(turma.id)}" class="btn-action btn-view">Ver turma</a>
+                            #{if session.contains('adm')}
+                            <a href="@{Turmas.remover(turma.id)}" class="btn-action btn-delete"
+                                onclick="return confirm('Tem certeza que deseja excluir esta turma?')">Excluir</a>
+                            #{/if}
+                        </div>
                     </td>
                 </tr>
                 #{/list}
@@ -45,7 +75,12 @@
     #{/if}
     #{else}
     <div class="empty-state">
-        <p>Nenhuma turma encontrada${nome ? ' para o termo "' + nome + '"' : ''}.</p>
+        #{if nome}
+        <p>Nenhuma turma encontrada para "<strong>${nome}</strong>".</p>
+        #{/if}
+        #{else}
+        <p>Nenhuma turma cadastrada ainda.</p>
+        #{/else}
     </div>
     #{/else}
 </section>

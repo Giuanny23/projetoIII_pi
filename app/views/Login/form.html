@@ -1,30 +1,45 @@
 #{extends 'main.html' /}
-#{set title:'Login - Sistema Escolar' /}
+#{set title:'Login' /}
 
 <div class="login-wrapper">
     <section class="card login-card">
+
+        <div class="login-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 018 0v4"></path>
+            </svg>
+        </div>
+
         <div class="card-header text-center">
-            <h2>Acessar o Sistema</h2>
-            <p class="subtitle">Informe suas credenciais para continuar</p>
+            <h2>Acessar o sistema</h2>
+            <p class="card-subtitle">Informe suas credenciais para continuar</p>
         </div>
 
         <form action="@{Login.login()}" method="POST" class="form-grid">
-            <!-- Usuário / E-mail -->
+            <!-- Matrícula -->
             <div class="form-group">
-                <label for="username">E-mail</label>
-                <input type="text" id="username" name="email" placeholder="Seu email" required autofocus />
+                <label for="username">Matrícula</label>
+                <input type="text" id="username" name="matricula" placeholder="Sua matrícula" required autofocus />
             </div>
 
             <!-- Senha -->
             <div class="form-group">
                 <label for="password">Senha</label>
-                <input type="password" id="password" name="senha" placeholder="Sua senha" required />
+                <input type="password" id="password" name="senha" placeholder="Sua senha"
+                       autocomplete="current-password" required />
             </div>
 
-            <!-- Botão de Ação -->
+            <!-- Ação -->
             <div class="form-actions form-actions-stacked">
                 <button type="submit" class="btn btn-primary btn-block">Entrar</button>
             </div>
         </form>
+
+        <p class="form-footer">
+            Ainda não tem conta? <a href="@{Pessoas.form()}">Cadastre-se</a>
+        </p>
     </section>
 </div>

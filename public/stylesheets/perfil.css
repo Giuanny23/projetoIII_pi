@@ -1,0 +1,130 @@
+/* Página de perfil */
+.profile-card {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #eff6ff;
+}
+
+.profile-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+}
+
+.profile-identity h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.badge-papel,
+.badge-status {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background-color: #f3f4f6;
+    color: #4b5563;
+}
+
+.badge-papel {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.badge-status-ativo {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+/* Lista de dados */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-item-wide {
+    grid-column: 1 / -1;
+}
+
+.info-item dt {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.info-item dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    color: #1f2937;
+    word-break: break-word;
+}
+
+.inline-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+.inline-link:hover {
+    text-decoration: underline;
+}
+
+.badge-papel-adm {
+    background-color: #e0e7ff;
+    color: #4338ca;
+}
+
+.badge-status-inativo {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-badges {
+        justify-content: center;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
